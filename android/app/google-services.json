@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "990801311182",
+    "project_id": "kccd-user",
+    "storage_bucket": "kccd-user.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:990801311182:android:3e204316447e53287e679f",
+        "android_client_info": {
+          "package_name": "com.example.kccd_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAuPXYxEY2BlWLbUlQXqK2KwdokRMGdNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:990801311182:android:0b5b14e67ed4a9c87e679f",
+        "android_client_info": {
+          "package_name": "com.example.kccd_user"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAuPXYxEY2BlWLbUlQXqK2KwdokRMGdNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

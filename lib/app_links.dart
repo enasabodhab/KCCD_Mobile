@@ -1,0 +1,38 @@
+
+class AppLinks{
+  static const String ip="192.168.236.71";
+  static const String baseUrl="http://$ip:8000";
+  //...........................................................................
+  static const String server="$baseUrl/api";
+
+  //.....................................................................
+  static const String login="$server/auth/login";
+  static const String register="/auth/register";
+  static const String logout="$server/auth/logout";
+  static const String voluntaryRequest="$server/SendVolunteerRequest";
+  static const String getMyTasks="$server/GetMyTasks";
+  static const String updateTaskStatus="$server/UpdateVolunteerTaskStatus";
+  //....................Library......................................
+  static const String getSections="/library-sections/Show_All_Section";
+  static const String getSectionById="/library-sections/showOnSectionByID/";
+  static const String searchSection="/library-sections/search";
+
+  static const String getBooks="/Show_All_Books/";
+  static const String getBookById="/showOneBookByID/";
+  static const String searchBook="$server/books/search";
+
+  static const String subscriptionRequest="$server/subscription_Request";
+  static const String borrowBook="$server/borrowings/request";
+  static const String myBorrowedBooks="$server/borrowings/my-borrowed-books";
+
+
+
+
+
+
+
+
+
+
+
+}
