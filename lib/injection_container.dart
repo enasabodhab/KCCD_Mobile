@@ -3,11 +3,15 @@ import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:kccd_user/data/datasources/remote/library_remote_data_source.dart';
 import 'package:kccd_user/domain/repositories/library_repository.dart';
+import 'package:kccd_user/domain/usecases/library/get_books_details_use_case.dart';
 import 'package:kccd_user/domain/usecases/library/get_books_use_case.dart';
+import 'package:kccd_user/domain/usecases/library/get_my_subscription_status_use_case.dart';
 import 'package:kccd_user/domain/usecases/library/get_sections_use_case.dart';
 import 'package:kccd_user/domain/usecases/library/search_book_use_case.dart';
 import 'package:kccd_user/domain/usecases/library/search_section_use_case.dart';
 import 'package:kccd_user/domain/usecases/library/subscrible_library_use_case.dart';
+import 'package:kccd_user/presentation/bloc/library/book_details/cubit.dart';
+import 'package:kccd_user/presentation/bloc/library/my_subscription/cubit.dart';
 import 'package:kccd_user/presentation/bloc/library/section_books/cubit.dart';
 import 'package:kccd_user/presentation/pages/library/section_books.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -88,6 +92,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => SearchSectionUseCase(sl()));
   sl.registerLazySingleton(() => SearchBooksUseCase(sl()));
   sl.registerLazySingleton(() => SubscribeLibraryUseCase(sl()));
+  sl.registerLazySingleton(() => GetBooksDetailsUseCase(sl()));
+  sl.registerLazySingleton(() => GetMySubscriptionStatusUseCase(sl()));
+
 
   // Bloc (Factory registration - new instance each time)
   sl.registerFactory(() => LoginCubit(loginUseCase: sl(), preferences: sl()));
@@ -107,5 +114,12 @@ Future<void> init() async {
   );
   sl.registerFactory(
     () => SectionBooksCubit(getBooksUseCase: sl(), searchBooksUseCase: sl()),
+  );
+  sl.registerFactory(() => BookDetailsCubit(getBooksDetailsUseCase: sl()));
+  sl.registerFactory(
+    () => MySubscriptionCubit(
+      getMySubscriptionStatusUseCase: sl(),
+      subscribeLibraryUseCase: sl(),
+    ),
   );
 }

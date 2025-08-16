@@ -2,9 +2,8 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:kccd_user/domain/usecases/library/search_book_use_case.dart';
 
-import '../../../../data/models/book_model.dart';
+import '../../../../data/models/books_model.dart';
 import '../../../../domain/usecases/library/get_books_use_case.dart';
-import '../../../../domain/usecases/register_use_case.dart';
 import 'state.dart';
 
 class SectionBooksCubit extends Cubit<SectionBooksState> {
@@ -25,8 +24,8 @@ class SectionBooksCubit extends Cubit<SectionBooksState> {
   }
 
   TextEditingController bookNameController = TextEditingController();
-  List<Books> books = [];
-  List<Books> searchBooks = [];
+  List<BookModel> books = [];
+  List<BookModel> searchBooks = [];
 
   Future<void> getBooks(int sectionId) async {
     emit(LoadingState());

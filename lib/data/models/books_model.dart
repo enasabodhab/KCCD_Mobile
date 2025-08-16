@@ -1,19 +1,20 @@
-class BookModel {
+
+class BooksModel {
   bool? status;
   Section? section;
-  List<Books>? books;
+  List<BookModel>? books;
 
-  BookModel({this.status, this.section, this.books});
+  BooksModel({this.status, this.section, this.books});
 
-  BookModel.fromJson(Map<String, dynamic> json) {
+  BooksModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     section = json['section'] != null
         ? Section.fromJson(json['section'])
         : null;
     if (json['books'] != null) {
-      books = <Books>[];
+      books = <BookModel>[];
       json['books'].forEach((v) {
-        books!.add(Books.fromJson(v));
+        books!.add(BookModel.fromJson(v));
       });
     }
   }
@@ -56,7 +57,7 @@ class Section {
   }
 }
 
-class Books {
+class BookModel {
   int? id;
   String? title;
   String? author;
@@ -65,7 +66,7 @@ class Books {
   String? physicalState;
   String? coverPhoto;
 
-  Books({
+  BookModel({
     this.id,
     this.title,
     this.author,
@@ -75,7 +76,7 @@ class Books {
     this.coverPhoto,
   });
 
-  Books.fromJson(Map<String, dynamic> json) {
+  BookModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['Title'];
     author = json['Author'];

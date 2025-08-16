@@ -3,7 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:kccd_user/domain/repositories/library_repository.dart';
 
 import '../../../core/errors/failures.dart';
-import '../../../data/models/book_model.dart';
+import '../../../data/models/books_model.dart';
 
 
 class GetBooksUseCase {
@@ -11,7 +11,7 @@ class GetBooksUseCase {
 
   GetBooksUseCase(this.repository);
 
-  Future<Either<Failure, BookModel>> call(int sectionId) async {
+  Future<Either<Failure, BooksModel>> call(int sectionId) async {
     return await repository.getBooks(sectionId);
   }
 }

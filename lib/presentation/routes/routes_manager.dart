@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kccd_user/presentation/pages/library/my_subscription.dart';
 import 'package:kccd_user/presentation/pages/library/section_books.dart';
 import 'package:kccd_user/presentation/pages/sponsored/home/sponsored_home.dart';
 import '../pages/auth/login_page.dart';
@@ -30,6 +31,7 @@ class Routes {
   static const String libSections = "/libSections";
   static const String sectionBooks = "/sectionBooks";
   static const String bookDetails = "/bookDetails";
+  static const String mySubscription = "/mySubscription";
 }
 
 class RoutesGenerator {
@@ -56,12 +58,18 @@ class RoutesGenerator {
       //................Library................................
       case Routes.libSections:
         return MaterialPageRoute(builder: (_) => const LibSections());
-      case Routes.sectionBooks:
+
       case Routes.sectionBooks:
         final sectionId = settings.arguments as int;
-        return MaterialPageRoute(builder: (_) => SectionBooks(sectionId: sectionId));
+        return MaterialPageRoute(
+          builder: (_) => SectionBooks(sectionId: sectionId),
+        );
       case Routes.bookDetails:
-        return MaterialPageRoute(builder: (_) => const BookDetails());
+        final bookId = settings.arguments as int;
+        return MaterialPageRoute(builder: (_) => BookDetails(bookId: bookId));
+      case Routes.mySubscription:
+
+        return MaterialPageRoute(builder: (_) => MySubscription());
 
       default:
         return unDefinedRoute();

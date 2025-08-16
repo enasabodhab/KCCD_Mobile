@@ -2,12 +2,14 @@ import 'package:dartz/dartz.dart';
 import 'package:kccd_user/core/errors/failures.dart';
 import 'package:kccd_user/core/utils/handleNetworkCall.dart';
 import 'package:kccd_user/data/datasources/remote/library_remote_data_source.dart';
+import 'package:kccd_user/data/models/one_book_model.dart';
+import 'package:kccd_user/data/models/subscription_request_model.dart';
 import 'package:kccd_user/domain/repositories/library_repository.dart';
 
 import '../../core/network/network_info.dart';
-import '../models/book_model.dart';
+import '../models/books_model.dart';
 import '../models/section_model.dart';
-import '../models/subscribe_model.dart';
+import '../models/subscription_status_model.dart';
 
 class LibraryRepositoryImp implements LibraryRepository {
   final LibraryRemoteDataSource libraryRemoteDataSource;
@@ -19,7 +21,7 @@ class LibraryRepositoryImp implements LibraryRepository {
   });
 
   @override
-  Future<Either<Failure, BookModel>> borrowBook(int bookId) {
+  Future<Either<Failure, BooksModel>> borrowBook(int bookId) {
     return handleNetworkCall(
       networkInfo,
       () => libraryRemoteDataSource.borrowBook(bookId),
@@ -27,7 +29,7 @@ class LibraryRepositoryImp implements LibraryRepository {
   }
 
   @override
-  Future<Either<Failure, BookModel>> getBooks(int sectionId) {
+  Future<Either<Failure, BooksModel>> getBooks(int sectionId) {
     return handleNetworkCall(
       networkInfo,
       () => libraryRemoteDataSource.getBooks(sectionId),
@@ -35,7 +37,7 @@ class LibraryRepositoryImp implements LibraryRepository {
   }
 
   @override
-  Future<Either<Failure, BookModel>> getMyBorrowedBooks() {
+  Future<Either<Failure, BooksModel>> getMyBorrowedBooks() {
     return handleNetworkCall(
       networkInfo,
       () => libraryRemoteDataSource.getMyBorrowedBooks(),
@@ -51,7 +53,10 @@ class LibraryRepositoryImp implements LibraryRepository {
   }
 
   @override
-  Future<Either<Failure, BookModel>> searchBooks(String bookName,int sectionId) {
+  Future<Either<Failure, BooksModel>> searchBooks(
+    String bookName,
+    int sectionId,
+  ) {
     return handleNetworkCall(
       networkInfo,
       () => libraryRemoteDataSource.searchBooks(bookName, sectionId),
@@ -67,10 +72,26 @@ class LibraryRepositoryImp implements LibraryRepository {
   }
 
   @override
-  Future<Either<Failure, SubscribeModel>> subscribe() {
+  Future<Either<Failure, SubscriptionRequestModel>> subscribe() {
     return handleNetworkCall(
       networkInfo,
       () => libraryRemoteDataSource.subscribe(),
+    );
+  }
+
+  @override
+  Future<Either<Failure, OneBookModel>> getBookDetails(int bookId) {
+    return handleNetworkCall(
+      networkInfo,
+      () => libraryRemoteDataSource.getBookDetails(bookId),
+    );
+  }
+
+  @override
+  Future<Either<Failure, SubscriptionStatusModel>> getSubscriptionStatus() {
+    return handleNetworkCall(
+      networkInfo,
+      () => libraryRemoteDataSource.getMySubscriptionStatus(),
     );
   }
 }

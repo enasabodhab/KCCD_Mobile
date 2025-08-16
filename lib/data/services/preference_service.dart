@@ -14,7 +14,7 @@ class PreferencesService {
    Future<void> saveUserData(AuthModel authModel) async {
     await Future.wait([
       _prefs.setString('auth_token', authModel.token!),
-      _prefs.setString('user_role', authModel.roles!.first.roleName!),
+      _prefs.setString('user_role', authModel.roles!.last.roleName!),
       _prefs.setInt('user_id', authModel.user!.id!),
       _prefs.setString('user_name', "${authModel.user!.firstName} ${authModel.user!.lastName}"),
     ]);

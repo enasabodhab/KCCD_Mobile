@@ -6,7 +6,7 @@ import 'package:kccd_user/presentation/bloc/library/section_books/cubit.dart';
 import 'package:kccd_user/presentation/bloc/library/section_books/state.dart';
 import 'package:kccd_user/presentation/widgets/library/book%20card.dart';
 
-import '../../../data/models/book_model.dart';
+import '../../../data/models/books_model.dart';
 import '../../../injection_container.dart';
 import '../../routes/routes_manager.dart';
 import '../../widgets/auth_widgets/custom_text_filed_widget.dart';
@@ -34,59 +34,73 @@ class SectionBooks extends StatelessWidget {
             children: [
               SearchBookTextField(sectionId: sectionId),
 
-              Expanded(
-                child: BlocBuilder<SectionBooksCubit, SectionBooksState>(
-                  builder: (context, state) {
-                    if (state is LoadingState) {
-                      return Center(child: CircularProgressIndicator());
-                    } else if (state is SearchEmptyState) {
-                      return Center(
-                        child: Text(
-                          "لا توجد نتائج !",
-                          style: TextTheme.of(context).headlineLarge,
-                        ),
-                      );
-                    } else if (state is SuccessState) {
-                      return GridView.builder(
-                        itemCount: state.books.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          childAspectRatio: 0.55,
-                          crossAxisCount: 2,
-                        ),
-
-                        itemBuilder: (context, i) {
-                          Books book = state.books[i];
-                          String coverPhotoUrl = (book.coverPhoto ?? '')
-                              .replaceFirst("127.0.0.1", AppLinks.ip);
-
-                          return BookCard(
-                                onTap: () {
-                                  Navigator.pushNamed(
-                                    context,
-                                    Routes.bookDetails,
-                                  );
-                                },
-
-                                auther: book.author!,
-                                title: book.title!,
-                                isAvailable: true,
-                                imageUrl: coverPhotoUrl,
-                              )
-                              .animate(delay: Duration(milliseconds: 100 * i))
-                              .fadeIn(duration: 400.ms)
-                              .slideY(begin: 0.2, duration: 400.ms)
-                              .scale(duration: 400.ms);
-                        },
-                      );
-                    }
-                    return SizedBox();
-                  },
-                ),
-              ),
+              Expanded(child: BooksList()),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class BooksList extends StatelessWidget {
+  const BooksList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SectionBooksCubit, SectionBooksState>(
+      builder: (context, state) {
+        if (state is LoadingState) {
+          return Center(child: CircularProgressIndicator());
+        } else if (state is SearchEmptyState) {
+          return Center(
+            child: Text(
+              "لا توجد نتائج !",
+              style: TextTheme.of(context).headlineLarge,
+            ),
+          );
+        } else if (state is SuccessState) {
+          return GridView.builder(
+            itemCount: state.books.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              childAspectRatio: 0.550,
+              crossAxisCount: 2,
+            ),
+
+            itemBuilder: (context, i) {
+              BookModel book = state.books[i];
+              String coverPhotoUrl;
+              if ((book.coverPhoto ?? '').startsWith('http')) {
+                coverPhotoUrl = (book.coverPhoto ?? '')
+                    .replaceFirst("127.0.0.1", AppLinks.ip)
+                    .replaceFirst("localhost", AppLinks.ip);
+              } else {
+                coverPhotoUrl = "${AppLinks.baseUrl}/${book.coverPhoto}";
+              }
+
+              print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,");
+              print(coverPhotoUrl);
+              print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,");
+
+              return BookCard(
+                    onTap: () {
+                      Navigator.pushNamed(context, Routes.bookDetails,arguments: book.id);
+                    },
+
+                author: book.author!,
+                    title: book.title!,
+                    isAvailable: true,
+                    imageUrl: coverPhotoUrl, status: book.status!,
+                  )
+                  .animate(delay: Duration(milliseconds: 100 * i))
+                  .fadeIn(duration: 400.ms)
+                  .slideY(begin: 0.2, duration: 400.ms)
+                  .scale(duration: 400.ms);
+            },
+          );
+        }
+        return SizedBox();
+      },
     );
   }
 }
