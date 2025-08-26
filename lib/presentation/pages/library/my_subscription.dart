@@ -74,20 +74,20 @@ class ActiveSubscriptionView extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          _SubscriptionDetailsCard(
-                maxBooks: _maxBooksAllowed,
-                borrowedBooks: _currentBorrowedBooks,
-              )
-              .animate()
-              .fadeIn(duration: 500.ms, delay: 200.ms)
-              .slideY(begin: 0.3),
+          // _SubscriptionDetailsCard(
+          //       maxBooks: _maxBooksAllowed,
+          //       borrowedBooks: _currentBorrowedBooks,
+          //     )
+          //     .animate()
+          //     .fadeIn(duration: 500.ms, delay: 200.ms)
+          //     .slideY(begin: 0.3),
 
           const SizedBox(height: 20),
 
-          const _SubscriptionActions()
-              .animate()
-              .fadeIn(duration: 500.ms, delay: 400.ms)
-              .slideY(begin: 0.3),
+          // const _SubscriptionActions()
+          //     .animate()
+          //     .fadeIn(duration: 500.ms, delay: 400.ms)
+          //     .slideY(begin: 0.3),
         ],
       ),
     );

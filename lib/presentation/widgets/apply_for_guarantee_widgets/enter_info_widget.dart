@@ -14,6 +14,6 @@ class EnterInfo extends StatelessWidget {
     return
       
       
-      Text("$text :",style:getSemiBoldStyle(color: AppColors.darkGrey,fontSize: AppSize.s20));
+      Text("$text ",style:getSemiBoldStyle(color: AppColors.darkGrey,fontSize: AppSize.s20));
   }
 }

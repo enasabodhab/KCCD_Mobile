@@ -19,7 +19,7 @@ class TaskCard extends StatelessWidget {
 
   MaterialColor _getStatusColor(String status) {
     return switch (status) {
-      'pending' => Colors.orange,
+      'to_do' => Colors.orange,
       'in_progress' => Colors.blue,
       'done' => Colors.green,
       _ => Colors.grey,
@@ -133,7 +133,12 @@ class TaskCard extends StatelessWidget {
       icon: Icon(Icons.more_vert, color: statusColor),
       onSelected: (newStatus) => _handleStatusChange(context, newStatus),
       itemBuilder: (context) => const [
-        PopupMenuItem(value: 'pending', child: Text('قيد الانتظار')),
+        PopupMenuItem(value: 'pending', child: Row(
+          children: [
+            Icon(Icons.hourglass_bottom),
+            Text('قيد الانتظار'),
+          ],
+        )),
         PopupMenuItem(value: 'in_progress', child: Text('جاري التنفيذ')),
         PopupMenuItem(value: 'done', child: Text('تم الإنجاز')),
       ],

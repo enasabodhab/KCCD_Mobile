@@ -1,4 +1,5 @@
 // lib/data/services/preferences_service.dart
+import 'package:kccd_user/data/models/register_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/auth_model.dart';
@@ -9,39 +10,53 @@ class PreferencesService {
   // Constructor that requires SharedPreferences
   PreferencesService(this._prefs);
 
-
   // حفظ بيانات المستخدم
-   Future<void> saveUserData(AuthModel authModel) async {
+  Future<void> saveUserData(AuthModel authModel) async {
     await Future.wait([
       _prefs.setString('auth_token', authModel.token!),
       _prefs.setString('user_role', authModel.roles!.last.roleName!),
       _prefs.setInt('user_id', authModel.user!.id!),
-      _prefs.setString('user_name', "${authModel.user!.firstName} ${authModel.user!.lastName}"),
+      _prefs.setString(
+        'user_name',
+        "${authModel.user!.firstName} ${authModel.user!.lastName}",
+      ),
+    ]);
+  }
+
+  Future<void> saveUserDataRegister(RegisterModel authModel) async {
+    await Future.wait([
+      _prefs.setString('auth_token', authModel.token!),
+      _prefs.setString('user_role', authModel.role!.roleName!),
+      _prefs.setInt('user_id', authModel.user!.id!),
+      _prefs.setString(
+        'user_name',
+        "${authModel.user!.firstName} ${authModel.user!.lastName}",
+      ),
     ]);
   }
 
   // جلب التوكن
-   String? get token => _prefs.getString('auth_token');
+  String? get token => _prefs.getString('auth_token');
 
   // جلب دور المستخدم
-   String? get userRole => _prefs.getString('user_role');
+  String? get userRole => _prefs.getString('user_role');
 
   // جلب معرف المستخدم
-   int? get userId => _prefs.getInt('user_id');
+  int? get userId => _prefs.getInt('user_id');
 
   // جلب اسم المستخدم
-   String? get userName => _prefs.getString('user_name');
+  String? get userName => _prefs.getString('user_name');
 
   // التحقق من وجود مستخدم مسجل
-   bool get isLoggedIn => _prefs.getString('auth_token') != null;
+  bool get isLoggedIn => _prefs.getString('auth_token') != null;
 
   // حذف جميع البيانات
-   Future<void> clearAllData() async {
+  Future<void> clearAllData() async {
     await _prefs.clear();
   }
 
   // طريقة مختصرة للحفظ
-   Future<void> setValue<T>(String key, T value) async {
+  Future<void> setValue<T>(String key, T value) async {
     switch (T) {
       case const (String):
         await _prefs.setString(key, value as String);
@@ -59,7 +74,7 @@ class PreferencesService {
   }
 
   // طريقة مختصرة للجلب
-   T? getValue<T>(String key) {
+  T? getValue<T>(String key) {
     switch (T) {
       case const (String):
         return _prefs.getString(key) as T?;

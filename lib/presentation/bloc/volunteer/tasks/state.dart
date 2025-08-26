@@ -24,7 +24,7 @@ abstract class TaskState {
     return allTasks.where((task) {
       final statusMatch = switch (selectedStatus) {
         TaskFilterStatus.all => true,
-        TaskFilterStatus.pending => task.status == 'pending',
+        TaskFilterStatus.pending => task.status == 'to_do',
         TaskFilterStatus.inProgress => task.status == 'in_progress',
         TaskFilterStatus.done => task.status == 'done',
       };

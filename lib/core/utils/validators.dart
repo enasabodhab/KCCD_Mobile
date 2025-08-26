@@ -32,12 +32,12 @@ class Validators {
     if (value == null || value.isEmpty) {
       return AuthStrings.passwordEmptyError;
     }
-    if (value.length < 8) {
+    if (value.length < 7) {
       return AuthStrings.passwordShortError;
     }
-    if (!RegExp(r'[A-Za-z]').hasMatch(value) || !RegExp(r'[0-9]').hasMatch(value)) {
-      return AuthStrings.passwordWeakError;
-    }
+    // if (!RegExp(r'[A-Za-z]').hasMatch(value) || !RegExp(r'[0-9]').hasMatch(value)) {
+    //   return AuthStrings.passwordWeakError;
+    // }
     return null;
   }
 

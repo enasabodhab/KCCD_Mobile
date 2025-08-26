@@ -75,7 +75,7 @@ class BooksList extends StatelessWidget {
                     .replaceFirst("127.0.0.1", AppLinks.ip)
                     .replaceFirst("localhost", AppLinks.ip);
               } else {
-                coverPhotoUrl = "${AppLinks.baseUrl}/${book.coverPhoto}";
+                coverPhotoUrl = "${AppLinks.baseUrl}${book.coverPhoto}";
               }
 
               print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,");
@@ -89,7 +89,7 @@ class BooksList extends StatelessWidget {
 
                 author: book.author!,
                     title: book.title!,
-                    isAvailable: true,
+                    isAvailable: book.status=='متاح',
                     imageUrl: coverPhotoUrl, status: book.status!,
                   )
                   .animate(delay: Duration(milliseconds: 100 * i))

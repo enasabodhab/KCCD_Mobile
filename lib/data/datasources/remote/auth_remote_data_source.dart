@@ -2,12 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:kccd_user/core/network/dio_client.dart';
 import '../../../app_links.dart';
 import '../../models/auth_model.dart';
+import '../../models/register_model.dart';
 import '../../models/register_request_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<AuthModel> login(String email, String phone);
 
-  Future<AuthModel> register(RegisterRequestModel model);
+  Future<RegisterModel> register(RegisterRequestModel model);
 
   Future<void> logout(String token);
 }
@@ -27,12 +28,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<AuthModel> register(RegisterRequestModel model) async {
+  Future<RegisterModel> register(RegisterRequestModel model) async {
     final response = await DioHelper.postData(
       url: AppLinks.register,
       data: model.toJson(),
     );
-    return AuthModel.fromJson(response.data);
+    return RegisterModel.fromJson(response.data);
   }
 
   @override

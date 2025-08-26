@@ -48,6 +48,7 @@ List<DropdownMenuItem<dynamic>>? healthStatus = [
   DropdownMenuItem(value: 'سليم', child: Text('سليم')),
   DropdownMenuItem(value: 'مرض بسيط', child: Text('مرض بسيط')),
   DropdownMenuItem(value: 'مرض خطير', child: Text('مرض خطير')),
+  DropdownMenuItem(value: 'متوفي', child: Text('متوفي')),
 ];
 List<DropdownMenuItem<dynamic>>? eduLevel = [
   DropdownMenuItem(value: 'شهادة إعدادية', child: Text('شهادة إعدادية')),
@@ -67,7 +68,7 @@ List<DropdownMenuItem<dynamic>>? studyYear = [
   DropdownMenuItem(value: 'خريج', child: Text('خريج')),
 ];
 
-Map<int,String> programsMap = {
+Map<int, String> programsMap = {
   1: "برنامج المتطوعين",
   2: "برنامج كفالة طالب علم فقير",
   3: "برنامج دورات الكبار",
@@ -80,10 +81,9 @@ enum TaskStatus {
   inProgress,
   done;
 
-
   static TaskStatus fromString(String value) {
     switch (value.toLowerCase()) {
-      case 'pending':
+      case 'to_do':
         return TaskStatus.pending;
       case 'in_progress':
         return TaskStatus.inProgress;
@@ -94,18 +94,16 @@ enum TaskStatus {
     }
   }
 
-
   String toApiString() {
     switch (this) {
       case TaskStatus.pending:
-        return 'pending';
+        return 'to_do';
       case TaskStatus.inProgress:
         return 'in_progress';
       case TaskStatus.done:
         return 'done';
     }
   }
-
 
   String get label {
     switch (this) {
@@ -130,3 +128,43 @@ enum TaskStatus {
     }
   }
 }
+
+List<DropdownMenuItem<dynamic>>? motherSocialSatate = [
+  DropdownMenuItem(value: 'مطلقة', child: Text('مطلقة')),
+  DropdownMenuItem(value: 'أرملة', child: Text('أرملة')),
+  DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];
+List<DropdownMenuItem<dynamic>>? deathReasons = [
+  DropdownMenuItem(value: 'شهيد', child: Text('شهيد')),
+  DropdownMenuItem(value: 'وفاة طبيعية', child: Text('وفاة طبيعية')),
+  //DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];List<DropdownMenuItem<dynamic>>? housingConidtions = [
+  DropdownMenuItem(value: 'جيد', child: Text('جيد')),
+  DropdownMenuItem(value: 'وسط', child: Text('وسط')),
+  DropdownMenuItem(value: 'سيء', child: Text('سيئ')),
+  //DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];
+List<DropdownMenuItem<dynamic>>? housingType = [
+  DropdownMenuItem(value: 'ملك', child: Text('ملك')),
+  DropdownMenuItem(value: 'أجرة', child: Text('أجرة')),
+  DropdownMenuItem(value: 'استضافة', child: Text('استضافة')),
+  //DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];
+List<DropdownMenuItem<dynamic>>? eduState = [
+  DropdownMenuItem(value: 'مستمر', child: Text('مستمر')),
+  DropdownMenuItem(value: 'منقطع', child: Text('منقطع')),
+  //DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];
+List<DropdownMenuItem<dynamic>>? relations = [
+  DropdownMenuItem(value: 'الأخ', child: Text('الأخ')),
+  DropdownMenuItem(value: 'الأخت', child: Text('وفاة طبيعية')),
+  DropdownMenuItem(value: 'الجد', child: Text('الأخت')),
+  DropdownMenuItem(value: 'الجدة', child: Text('الجدة')),
+  DropdownMenuItem(value: 'العم', child: Text('العم')),
+  DropdownMenuItem(value: 'العمة', child: Text( 'العمة')),
+  DropdownMenuItem(value: 'الخال', child: Text( 'الخال')),
+  DropdownMenuItem(value: 'الخالة', child: Text('الخالة')),
+  DropdownMenuItem(value: 'قريب اخر', child: Text('قريب اخر')),
+  //DropdownMenuItem(value: 'متزوجة من الأب', child: Text('متزوجة من الأب')),
+];
+Map<bool, String> yesNoMap = {true: "نعم", false: "لا"};

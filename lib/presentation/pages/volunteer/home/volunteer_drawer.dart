@@ -53,6 +53,9 @@ class VolunteerDrawer extends StatelessWidget {
             drawerItem(
               icon: Icons.account_box_rounded,
               title: VolunteerDrawerStrings.myTasks,
+              onTap: () {
+                 Navigator.pushNamed(context, Routes.detection);
+              },
             ),
             customDivider(),
 

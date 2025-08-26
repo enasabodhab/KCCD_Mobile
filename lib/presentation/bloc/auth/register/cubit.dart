@@ -35,7 +35,7 @@ class RegisterCubit extends Cubit<RegisterState> {
       authModel,
     ) async {
       try {
-        await preferences.saveUserData(authModel);
+        await preferences.saveUserDataRegister(authModel);
         emit(RegisterSuccess(authModel));
       } catch (e) {
         emit(RegisterError(ErrorsStrings.prefSavingError));

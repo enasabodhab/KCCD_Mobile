@@ -33,7 +33,6 @@ Future<void> _initializeApp() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // تسجيل استقبال الرسائل في الخلفية
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   String? token = await FirebaseMessaging.instance.getToken();
   print("...................................................................");

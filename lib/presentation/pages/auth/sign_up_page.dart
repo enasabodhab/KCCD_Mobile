@@ -102,7 +102,7 @@ class _UserFirstNameField extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTextField(
       controller: cubit.firstNameController,
-      label: AuthStrings.userName,
+      label: AuthStrings.firstName,
       suffixIcon: const Icon(Icons.person),
       keyboardType: TextInputType.name,
       validator: (value) => Validators.validateName(value),
@@ -118,7 +118,7 @@ class _UserFatherNameField extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTextField(
       controller: cubit.fatherNameController,
-      label: AuthStrings.userName,
+      label: AuthStrings.fatherName,
       suffixIcon: const Icon(Icons.person),
       keyboardType: TextInputType.name,
       validator: (value) => Validators.validateName(value),
@@ -133,7 +133,7 @@ class _UserFatherNameField extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTextField(
       controller: cubit.lastNameController,
-      label: AuthStrings.userName,
+      label: AuthStrings.lastName,
       suffixIcon: const Icon(Icons.person),
       keyboardType: TextInputType.name,
       validator: (value) => Validators.validateName(value),

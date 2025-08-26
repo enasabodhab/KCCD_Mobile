@@ -1,5 +1,6 @@
 
 import 'package:dartz/dartz.dart';
+import 'package:kccd_user/data/models/register_model.dart';
 import 'package:kccd_user/domain/entities/register_entity.dart';
 
 import '../../core/errors/failures.dart';
@@ -11,7 +12,7 @@ class RegisterUseCase {
 
   RegisterUseCase(this.repository);
 
-  Future<Either<Failure, AuthModel>> call(RegisterEntity registerEntity) async {
+  Future<Either<Failure, RegisterModel>> call(RegisterEntity registerEntity) async {
     return await repository.register(registerEntity);
   }
 }

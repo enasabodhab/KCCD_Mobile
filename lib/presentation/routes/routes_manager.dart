@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kccd_user/presentation/pages/library/my_subscription.dart';
 import 'package:kccd_user/presentation/pages/library/section_books.dart';
 import 'package:kccd_user/presentation/pages/sponsored/home/sponsored_home.dart';
+import 'package:kccd_user/presentation/pages/volunteer/detection_tasks/detection_main.dart';
 import '../pages/auth/login_page.dart';
 import '../pages/auth/sign_up_page.dart';
 import '../pages/library/book_details.dart';
@@ -26,6 +27,7 @@ class Routes {
   static const String applyForVoluntary1 = "/applyForVoluntary1";
   static const String applyForVoluntary2 = "/applyForVoluntary2";
   static const String sponsoredHome = "/sponsoredHome";
+  static const String detection = "/detectionMain";
 
   //......................Library.......................................
   static const String libSections = "/libSections";
@@ -55,6 +57,8 @@ class RoutesGenerator {
         return MaterialPageRoute(builder: (_) => const ApplyForVoluntary2());
       case Routes.sponsoredHome:
         return MaterialPageRoute(builder: (_) => const SponsoredHome());
+      case Routes.detection:
+        return MaterialPageRoute(builder: (_) => const DetectionMain());
       //................Library................................
       case Routes.libSections:
         return MaterialPageRoute(builder: (_) => const LibSections());
@@ -68,7 +72,6 @@ class RoutesGenerator {
         final bookId = settings.arguments as int;
         return MaterialPageRoute(builder: (_) => BookDetails(bookId: bookId));
       case Routes.mySubscription:
-
         return MaterialPageRoute(builder: (_) => MySubscription());
 
       default:

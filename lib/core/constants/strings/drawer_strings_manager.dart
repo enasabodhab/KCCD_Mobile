@@ -7,6 +7,7 @@ class DrawerStrings{
   static const applyCourse="التسجيل بالدورات التدريبية";
   static const applyForVoluntary="تقديم طلب تطوع";
   static const myGuaranteedStudents="سجل الطلاب التي قمت بكفالتها";
+  static const detectionTasks="سجل الطلاب التي قمت بكفالتها";
   static const logout="تسجيل الخروج";
 
 

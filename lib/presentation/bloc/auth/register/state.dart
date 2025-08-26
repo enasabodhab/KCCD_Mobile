@@ -1,5 +1,6 @@
 
-import '../../../../data/models/auth_model.dart';
+import 'package:kccd_user/data/models/register_model.dart';
+
 
 abstract class RegisterState {}
 
@@ -8,7 +9,7 @@ class RegisterInitial extends RegisterState {}
 class RegisterLoading extends RegisterState {}
 
 class RegisterSuccess extends RegisterState {
-  final AuthModel authModel;
+  final RegisterModel authModel;
 
   RegisterSuccess(this.authModel);
 }

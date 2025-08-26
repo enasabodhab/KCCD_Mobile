@@ -1,7 +1,8 @@
 
 class AppLinks{
-  static const String ip="192.168.213.71";
-  static const String baseUrl="http://$ip:8000";
+  static const String ip="192.168.34.71";
+  //static const String baseUrl="http://$ip:8000";
+  static const String baseUrl="https://kccd.bitfusiontec.com";
   //...........................................................................
   static const String server="$baseUrl/api";
 

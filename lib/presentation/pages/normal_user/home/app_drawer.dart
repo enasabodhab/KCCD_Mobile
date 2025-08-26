@@ -43,13 +43,13 @@ class AppDrawer extends StatelessWidget {
             drawerName(preferencesService.userName!),
             SizedBox(height: 30,),
             customDivider(),
-            drawerItem(
-              icon: Icons.add,
-              title: DrawerStrings.applyForGuarantee,
-              onTap: () {
-                Navigator.pushNamed(context, Routes.applyForGuarantee);
-              },
-            ),
+            // drawerItem(
+            //   icon: Icons.add,
+            //   title: DrawerStrings.applyForGuarantee,
+            //   onTap: () {
+            //     Navigator.pushNamed(context, Routes.applyForGuarantee);
+            //   },
+            // ),
             drawerItem(
               icon: Icons.account_box_rounded,
               title: DrawerStrings.studentGuarantee,

@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:kccd_user/data/models/register_model.dart';
 import 'package:kccd_user/domain/entities/register_entity.dart';
 import '../../core/errors/failures.dart';
 import '../../core/network/network_info.dart'; // More descriptive name
@@ -29,9 +30,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, AuthModel>> register(RegisterEntity entity) async {
+  Future<Either<Failure, RegisterModel>> register(RegisterEntity entity) async {
     final model = RegisterRequestModel.fromEntity(entity);
-    return handleNetworkCall<AuthModel>(
+    return handleNetworkCall<RegisterModel>(
       networkInfo,
       () => remoteDataSource.register(model),
     );
