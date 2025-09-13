@@ -28,16 +28,10 @@ class TaskCubit extends Cubit<TaskState> {
           },
         ),
       );
-      print("...........................................");
-      print(response);
-      print("...............................................");
 
       if (response.statusCode == 200) {
         final data = response.data['tasks'] as List<dynamic>;
         final tasks = data.map((e) => TaskModel.fromJson(e)).toList();
-        print("...........................................");
-        print(tasks);
-        print("...............................................");
 
         emit(
           TasksLoaded(
@@ -75,9 +69,7 @@ class TaskCubit extends Cubit<TaskState> {
 
   /// ✅ تحديث حالة مهمة معيّنة
   Future<bool> updateTaskStatus(int taskId, String newStatus) async {
-    print(taskId);
-    print(newStatus);
-    print(prefs.token);
+
     try {
       final response = await dio.patch(
 
@@ -93,10 +85,6 @@ class TaskCubit extends Cubit<TaskState> {
             "Status": newStatus
           }
       );
-      print(response);
-      print("...........................................");
-      print(response.data);
-      print("...............................................");
 
       if (response.statusCode == 200) {
         loadTasks();

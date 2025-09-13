@@ -23,14 +23,18 @@ class PreferencesService {
     ]);
   }
 
-  Future<void> saveUserDataRegister(RegisterModel authModel) async {
+  Future<void> saveFcm(String token) async {
+    await Future.wait([_prefs.setString('device_token', token)]);
+  }
+
+  Future<void> saveUserDataRegister(RegisterModel registerModel) async {
     await Future.wait([
-      _prefs.setString('auth_token', authModel.token!),
-      _prefs.setString('user_role', authModel.role!.roleName!),
-      _prefs.setInt('user_id', authModel.user!.id!),
+      _prefs.setString('auth_token', registerModel.token!),
+      _prefs.setString('user_role', registerModel.role!.roleName!),
+      _prefs.setInt('user_id', registerModel.user!.id!),
       _prefs.setString(
         'user_name',
-        "${authModel.user!.firstName} ${authModel.user!.lastName}",
+        "${registerModel.user!.firstName} ${registerModel.user!.lastName}",
       ),
     ]);
   }
@@ -40,6 +44,7 @@ class PreferencesService {
 
   // جلب دور المستخدم
   String? get userRole => _prefs.getString('user_role');
+  String? get deviceToken => _prefs.getString('device_token');
 
   // جلب معرف المستخدم
   int? get userId => _prefs.getInt('user_id');

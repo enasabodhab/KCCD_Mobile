@@ -9,6 +9,7 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final Widget? suffixIcon;
   final void Function(String)? onChanged;
+  final int? maxLines;
 
   const CustomTextField({
     super.key,
@@ -19,7 +20,7 @@ class CustomTextField extends StatelessWidget {
     this.validator,
     this.suffixIcon,
     this.onChanged,
-    this.onTap,
+    this.onTap, this.maxLines,
   });
 
   @override
@@ -39,6 +40,8 @@ class CustomTextField extends StatelessWidget {
 
         style: Theme.of(context).textTheme.bodyMedium,
         decoration: InputDecoration(
+
+
           labelText: label,
           suffixIcon:  keyboardType == TextInputType.phone
               ? Padding(
@@ -47,6 +50,7 @@ class CustomTextField extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
+                  maxLines: obscureText ? 1 : maxLines,
                   '963+',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),

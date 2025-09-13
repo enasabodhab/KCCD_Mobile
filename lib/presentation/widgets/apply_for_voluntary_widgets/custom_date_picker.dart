@@ -49,8 +49,10 @@ class CustomDatePicker extends StatelessWidget {
     );
 
     if (picked != null && picked != initialDate) {
-      controller.text = _dateFormat.format(picked);
-      onDateSelected(picked);
+      final dateOnly = DateTime(picked.year, picked.month, picked.day);
+      final formatted = DateFormat('yyyy-MM-dd').format(dateOnly);
+      controller.text = _dateFormat.format(dateOnly);
+      onDateSelected(dateOnly);
     }
   }
 

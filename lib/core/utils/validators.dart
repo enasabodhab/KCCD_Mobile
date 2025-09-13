@@ -1,4 +1,3 @@
-
 import '../constants/strings/auth_strings_manager.dart';
 
 class Validators {
@@ -11,6 +10,7 @@ class Validators {
     }
     return null;
   }
+
   static String? validatePhoneNumber(String? value) {
     if (value == null || value.isEmpty) {
       return AuthStrings.phoneEmptyError;
@@ -32,7 +32,7 @@ class Validators {
     if (value == null || value.isEmpty) {
       return AuthStrings.passwordEmptyError;
     }
-    if (value.length < 7) {
+    if (value.length < 6) {
       return AuthStrings.passwordShortError;
     }
     // if (!RegExp(r'[A-Za-z]').hasMatch(value) || !RegExp(r'[0-9]').hasMatch(value)) {
@@ -51,28 +51,59 @@ class Validators {
     return null;
   }
 
-  static String? notEmpty(String? value){
+  static String? notEmpty(String? value) {
     if (value == null || value.isEmpty) return 'هذا الحقل مطلوب';
     if (value.length < 2) return 'غير صالح';
     return null;
-
-  }
-  static String? validDate (value) {
-  if (value == null || value.isEmpty) return 'مطلوب';
-  final date = DateTime.tryParse(value);
-  if (date == null) return 'تاريخ غير صالح';
-  if (date.isAfter(DateTime.now())) return 'لا يمكن أن يكون في المستقبل';
-  if (DateTime.now().difference(date).inDays < 365 * 18) {
-  return 'يجب أن يكون العمر 18 سنة على الأقل';
-  }
-  return null;
-  }
-  static String? validId (value) {
-  if (value == null || value.isEmpty) return 'مطلوب';
-  if (!RegExp(r'^[0-9]+$').hasMatch(value)) return 'يجب أن يحتوي على أرقام فقط';
-  if (value.length != 11) return 'يجب أن يتكون من 11 أرقام';
-  return null;
   }
 
+  static String? notZero(int? value) {
+    if (value == null || value == 0) {
+      return 'هذا الحقل مطلوب';
+    }
 
+    return null;
+  }
+
+  static String? validDate(value) {
+    if (value == null || value.isEmpty) return 'مطلوب';
+    final date = DateTime.tryParse(value);
+    if (date == null) return 'تاريخ غير صالح';
+    if (date.isAfter(DateTime.now())) return 'لا يمكن أن يكون في المستقبل';
+    if (DateTime.now().difference(date).inDays < 365 * 18) {
+      return 'يجب أن يكون العمر 18 سنة على الأقل';
+    }
+    return null;
+  }
+
+  static String? validChildDate(value) {
+    if (value == null || value.isEmpty) return 'مطلوب';
+    final date = DateTime.tryParse(value);
+    if (date == null) return 'تاريخ غير صالح';
+    if (date.isAfter(DateTime.now())) return 'لا يمكن أن يكون في المستقبل';
+
+    return null;
+  }
+
+  static String? validId(value) {
+    if (value == null || value.isEmpty) {
+      return 'مطلوب';
+    }
+    if (!RegExp(r'^[0-9]+$').hasMatch(value)) {
+      return 'يجب أن يحتوي على أرقام فقط';
+    }
+    if (value.length != 11) return 'يجب أن يتكون من 11 رقم';
+    return null;
+  }
+
+  static String? validLandNum(value) {
+    if (value == null || value.isEmpty) {
+      return 'مطلوب';
+    }
+    if (!RegExp(r'^[0-9]+$').hasMatch(value)) {
+      return 'يجب أن يحتوي على أرقام فقط';
+    }
+    if (value.length != 10) return 'يجب أن يتكون من 10 أرقام';
+    return null;
+  }
 }

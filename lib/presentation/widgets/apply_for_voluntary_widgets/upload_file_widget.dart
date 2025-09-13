@@ -9,10 +9,10 @@ class UploadCVWidget extends StatelessWidget {
   final void Function(String filePath)? onFileSelected;
 
   const UploadCVWidget({
-    Key? key,
+    super.key,
     this.selectedFileName,
     this.onFileSelected,
-  }) : super(key: key);
+  });
 
   Future<void> _pickCVFile(BuildContext context) async {
     final result = await FilePicker.platform.pickFiles(

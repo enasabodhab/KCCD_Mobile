@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:kccd_user/app_links.dart';
 import 'package:kccd_user/core/constants/strings/errors_strings_manager.dart';
+import 'package:kccd_user/core/network/dio_client.dart';
 import '../../../../data/services/preference_service.dart';
 import '../../../../domain/entities/register_entity.dart';
 import '../../../../domain/usecases/register_use_case.dart';
@@ -32,11 +34,19 @@ class RegisterCubit extends Cubit<RegisterState> {
     final result = await registerUseCase.call(entity);
 
     result.fold((failure) => emit(RegisterError(failure.message)), (
-      authModel,
+      registerModel,
     ) async {
       try {
-        await preferences.saveUserDataRegister(authModel);
-        emit(RegisterSuccess(authModel));
+        await preferences.saveUserDataRegister(registerModel);
+        // final _ = await DioHelper.postData(
+        //   url: AppLinks.saveFcm,
+        //   data: {
+        //     'user_id': preferences.userId,
+        //     'fcm_token': preferences.deviceToken,
+        //   },
+        // );
+
+        emit(RegisterSuccess(registerModel));
       } catch (e) {
         emit(RegisterError(ErrorsStrings.prefSavingError));
         //'Failed to save user data')

@@ -17,35 +17,32 @@ Future<void> main() async {
   await _initializeApp();
   runApp(const KCCD());
 }
+
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   print("رسالة في الخلفية: ${message.messageId}");
 }
-
 
 Future<void> _initializeApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
   await init();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   String? token = await FirebaseMessaging.instance.getToken();
+
   print("...................................................................");
   print("...................................................................");
   print("...................................................................");
   print("...................................................................");
   print("Device Token: $token");
+  final prefs = sl<PreferencesService>();
+  prefs.saveFcm(token!);
   print("...................................................................");
   print("...................................................................");
   print("...................................................................");
   print("...................................................................");
-
-
 }
 
 class KCCD extends StatelessWidget {
@@ -67,21 +64,17 @@ class KCCD extends StatelessWidget {
 
   Widget _buildLoadingScreen() {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      home: Scaffold(body: Center(child: CircularProgressIndicator())),
     );
   }
 
   MaterialApp _buildMaterialApp(Widget initialScreen) {
     return MaterialApp(
       initialRoute: Routes.loginRoute,
-        navigatorObservers: [MyNavigatorObserver()],
+      navigatorObservers: [MyNavigatorObserver()],
       onGenerateRoute: RoutesGenerator.getRoute,
-      builder: (context, child) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: child!,
-      ),
+      builder: (context, child) =>
+          Directionality(textDirection: TextDirection.rtl, child: child!),
       locale: const Locale('ar'),
       debugShowCheckedModeBanner: false,
       theme: getApplicationTheme(),
@@ -93,10 +86,6 @@ class KCCD extends StatelessWidget {
     final prefs = sl<PreferencesService>();
     final token = prefs.token;
     final role = prefs.userRole;
-    return token == null ? const LoginPage() :determineScreenViaRoel(role!);
+    return token == null ? const LoginPage() : determineScreenViaRoel(role!);
   }
-
-
-
-
-} 
+}

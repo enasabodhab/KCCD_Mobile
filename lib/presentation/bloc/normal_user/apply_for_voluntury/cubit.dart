@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+
 //import 'package:dio/dio.dart' as dio;
 import '../../../../app_links.dart';
 import '../../../../data/services/preference_service.dart';
@@ -28,11 +29,11 @@ class ApplyForVoluntaryCubit extends Cubit<ApplyForVoluntaryState> {
   final TextEditingController specialController = TextEditingController();
   final TextEditingController previousVolunteerDuration =
       TextEditingController();
-  String sectorIdController = '';
-  String healthStatusController = '';
-  String genderController = '';
-  String educationLevelController = '';
-  String studyYearController = '';
+  int? sectorIdController;
+  String? healthStatusController;
+  String? genderController;
+  String? educationLevelController;
+  String? studyYearController;
   final formKey1 = GlobalKey<FormState>();
   final formKey2 = GlobalKey<FormState>();
   final formKey3 = GlobalKey<FormState>();
@@ -41,30 +42,30 @@ class ApplyForVoluntaryCubit extends Cubit<ApplyForVoluntaryState> {
   File? file;
   File? profile;
   final prefs = sl<PreferencesService>();
-  Map<String,dynamic> get data=>{
-  // 'FirstName': firstNameController.text,
-  // 'FatherName': fatherNameController.text,
-  // 'LastName': lastNameController.text,
-  'MotherFullName': motherNameController.text,
-  'Gender': genderController,
-  'BirthDate': dataOfBirthController.text,
-  'PlaceOfBirth': placeOfBirthController.text,
-  'DetailedAddress': detailedAddressController.text,
-  'SectorID': sectorIdController,
-  'HealthStatus': healthStatusController,
-  'DiseaseName': diseaseNameController.text,
-  'EducationLevel': educationLevelController,
-  'EducationField': educationFiledController.text,
-  'StudyYear': studyYearController,
-  'Specialization': specialController.text,
-  'PreviousVolunteerDuration': previousVolunteerDuration.text,
-  'Skills': skills.text,
-  'AvailableTime': availableTime.text,
-  'AboutYou': aboutYou.text,
-  'NationalID': nationalID.text,
-  'ProgramIDs[]':selectedProgramIds
-};
 
+  Map<String, dynamic> get data => {
+    // 'FirstName': firstNameController.text,
+    // 'FatherName': fatherNameController.text,
+    // 'LastName': lastNameController.text,
+    'MotherFullName': motherNameController.text,
+    'Gender': genderController,
+    'BirthDate': dataOfBirthController.text,
+    'PlaceOfBirth': placeOfBirthController.text,
+    'DetailedAddress': detailedAddressController.text,
+    'SectorID': sectorIdController,
+    'HealthStatus': healthStatusController,
+    'DiseaseName': diseaseNameController.text,
+    'EducationLevel': educationLevelController,
+    'EducationField': educationFiledController.text,
+    'StudyYear': studyYearController,
+    'Specialization': specialController.text,
+    'PreviousVolunteerDuration': previousVolunteerDuration.text,
+    'Skills': skills.text,
+    'AvailableTime': availableTime.text,
+    'AboutYou': aboutYou.text,
+    'NationalID': nationalID.text,
+    'ProgramIDs[]': selectedProgramIds,
+  };
 
   ApplyForVoluntaryCubit({required this.checkPersonalInfoUseCase})
     : super(VoluntaryFormState());
@@ -73,26 +74,22 @@ class ApplyForVoluntaryCubit extends Cubit<ApplyForVoluntaryState> {
     print(data);
     if (!validateFiles()) {
       print("error in files");
-     // return VoluntaryError(error: cvError);
+      // return VoluntaryError(error: cvError);
     }
 
-final FormData formData;
-    if(profile!=null) {
+    final FormData formData;
+    if (profile != null) {
       formData = FormData.fromMap({
         ...data,
         'CV': await MultipartFile.fromFile(file!.path),
         'PersonalImage': await MultipartFile.fromFile(profile!.path),
       });
+    } else {
+      formData = FormData.fromMap({
+        ...data,
+        'CV': await MultipartFile.fromFile(file!.path),
+      });
     }
-    else
-      {
-        formData = FormData.fromMap({
-          ...data,
-          'CV': await MultipartFile.fromFile(file!.path),
-
-        });
-
-      }
 
     try {
       emit(LoadingState());
@@ -107,7 +104,12 @@ final FormData formData;
           },
         ),
       );
-      print(response.data); // 👈 هذا يظهر نتيجة النجاح
+      print(response.data);
+      print(response.statusCode);
+      if(response.statusCode==200|| response.statusCode==201)
+        {
+          print(",,,");
+          emit(SuccessState());}// 👈 هذا يظهر نتيجة النجاح
     } on DioException catch (e) {
       if (e.response != null) {
         print('❌ Error Data: ${e.response?.data}');
@@ -118,7 +120,6 @@ final FormData formData;
     }
 
   }
-
 
   void updateHealthStatus(String status) {
     healthStatusController = status;
@@ -147,25 +148,29 @@ final FormData formData;
     }
     emit((state as VoluntaryFormState).copyWith());
   }
+
   void setProfileImage(File imageFile) {
     profile = imageFile;
     emit((state as VoluntaryFormState).copyWith());
   }
 
-
-
-
   bool validatePage2() {
-    return healthStatusController.isNotEmpty &&
-        educationLevelController.isNotEmpty;
+    return healthStatusController!.isNotEmpty &&
+        educationLevelController!.isNotEmpty;
   }
+
   bool validateFiles() {
-    return file != null ;
+    return file != null;
   }
 
   String? get cvError {
     if (file == null) return 'يجب رفع ملف السيرة الذاتية (CV)';
     return null;
+  }
+
+  void setCVFile(File cvFile) {
+    file = cvFile;
+    emit((state as VoluntaryFormState).copyWith()); // يعمل rebuild
   }
 
 

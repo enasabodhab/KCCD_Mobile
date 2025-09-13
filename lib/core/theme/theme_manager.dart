@@ -128,8 +128,14 @@ ThemeData getApplicationTheme() {
     ),
 
     dropdownMenuTheme: DropdownMenuThemeData(
+inputDecorationTheme: InputDecorationTheme(
+  hintStyle: getMediumStyle(color: AppColors.grey1),
+  labelStyle: getMediumStyle(color: AppColors.grey1),
+  // باقي الخصائص
+),
       textStyle: getMediumStyle(color: AppColors.secondaryColor),
       menuStyle: MenuStyle(
+
         backgroundColor: WidgetStatePropertyAll(Colors.white),
         elevation: WidgetStatePropertyAll(4),
         shape: WidgetStatePropertyAll(

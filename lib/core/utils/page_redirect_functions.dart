@@ -12,7 +12,7 @@ Future<Widget> determineScreenViaRoel(String role) async {
     case "Volunteer":
       return VolunteerHome();
     default:
-      return const UserHomePage();}
+      return const SponsoredHome();}
 }
 String determineRoutesViaRoel(String role)  {
 
@@ -22,5 +22,5 @@ String determineRoutesViaRoel(String role)  {
     case "Volunteer":
       return Routes.volunteerHomeRoute;
     default:
-      return Routes.userHomeRoute;}
+      return Routes.sponsoredHome;}
 }

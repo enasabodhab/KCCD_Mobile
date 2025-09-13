@@ -1,7 +1,7 @@
 
 class AppLinks{
-  static const String ip="192.168.34.71";
-  //static const String baseUrl="http://$ip:8000";
+  static const String ip="192.168.90.71";
+ // static const String baseUrl="http://$ip:8000";
   static const String baseUrl="https://kccd.bitfusiontec.com";
   //...........................................................................
   static const String server="$baseUrl/api";
@@ -22,12 +22,27 @@ class AppLinks{
   static const String mySubscriptionStatus="/subscription/status";
   static const String subscriptionRequest="$server/subscription_Request";
 
+  //....................finished........................
+  static const String getDetectionTasks="/volunteer/GetMySponsorshipTask";
+  static const String getFamilyDetectionById="/GetFamilyDetectionByID";
+  static const String getTaskById="/GetSponsorshipTaskByID";
+
+  //......................................
+
+  static const String confirmDetection="$server/CompleteDetection";
+  static const String saveFcm="$server/notifications/save-token";
+
   ///.....................today...................
 
   static const String borrowBook="$server/borrowings/request";
   static const String myBorrowedBooks="$server/borrowings/my-borrowed-books";
-  static const String getDetectionTasks="/subscription/status";
-  static const String confirmDetection="/subscription/status";
+
+  static const String getDistributions="";
+  static const String getDistributionDetails="";
+  static const String receive="";
+  static const String getMyPrograms="";
+  static const String getMyVoluntaryRequestStatus="";
+  static const String joinProgram="";
 
 
 

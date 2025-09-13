@@ -84,7 +84,7 @@ class SponsoredDrawer extends StatelessWidget {
                 }
               },
               builder: (context, state) {
-                return LogoutWidget(context: context, state: state,);
+                return LogoutWidget( state: state,);
               },
             ),
           ],

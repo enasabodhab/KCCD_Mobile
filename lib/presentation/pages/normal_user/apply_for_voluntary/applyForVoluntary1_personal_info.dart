@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/strings/apply_for_voluntary_strings_manager.dart';
@@ -27,6 +26,7 @@ class _BuildApplyForVolunt1 extends StatelessWidget {
     final cubit = context.read<ApplyForVoluntaryCubit>();
     return Form(
       key: cubit.formKey1,
+     // autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: Column(
@@ -96,7 +96,7 @@ class _BuildApplyForVolunt1 extends StatelessWidget {
                               Expanded(
                                 child: customDropDownField(
                                   hint: ApplyForVoluntaryStrings.gender,
-                                  items: gender!,
+                                  items: genderItems,
 
                                   onChanged: (value) {
                                     cubit.genderController = value;
@@ -125,13 +125,13 @@ class _BuildApplyForVolunt1 extends StatelessWidget {
 
                           customDropDownField(
                             hint: ApplyForVoluntaryStrings.sector,
-                            items: sectors!,
+                            items: sectorItems,
                             value: cubit.sectorIdController,
                             onChanged: (value) {
-                              cubit.sectorIdController = value.toString();
+                              cubit.sectorIdController = value;
+
                             },
-                            validator: (value) =>
-                                Validators.notEmpty(value.toString()),
+                            validator: (value) => Validators.notZero(value),
                           ),
                         ],
                       ),

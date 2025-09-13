@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kccd_user/presentation/pages/library/my_subscription.dart';
 import 'package:kccd_user/presentation/pages/library/section_books.dart';
 import 'package:kccd_user/presentation/pages/sponsored/home/sponsored_home.dart';
-import 'package:kccd_user/presentation/pages/volunteer/detection_tasks/detection_main.dart';
+//import 'package:kccd_user/presentation/pages/volunteer/detection_tasks/detection_main.dart';
 import '../pages/auth/login_page.dart';
 import '../pages/auth/sign_up_page.dart';
 import '../pages/library/book_details.dart';
@@ -11,6 +11,8 @@ import '../pages/normal_user/apply_for_voluntary/applyForVoluntary2_health_and_e
 import '../pages/normal_user/apply_for_voluntary/applyForVoluntary1_personal_info.dart';
 import '../pages/normal_user/apply_for_voluntary/apply_for_voluntury_main.dart';
 import '../pages/normal_user/home/home_page.dart';
+import '../pages/volunteer/detections/all_tasks.dart';
+import '../pages/volunteer/detections/detection_task_details.dart';
 import '../pages/volunteer/home/volunteer_home.dart';
 
 class Routes {
@@ -28,6 +30,9 @@ class Routes {
   static const String applyForVoluntary2 = "/applyForVoluntary2";
   static const String sponsoredHome = "/sponsoredHome";
   static const String detection = "/detectionMain";
+  static const String allDetectionTasks = "/allDetectionTasks";
+  static const String successScreen = "/successScreen";
+  static const String detectionTaskDetails = "/detectionTaskDetails";
 
   //......................Library.......................................
   static const String libSections = "/libSections";
@@ -58,7 +63,14 @@ class RoutesGenerator {
       case Routes.sponsoredHome:
         return MaterialPageRoute(builder: (_) => const SponsoredHome());
       case Routes.detection:
-        return MaterialPageRoute(builder: (_) => const DetectionMain());
+        // final familyId = settings.arguments as int;
+        // return MaterialPageRoute(builder: (_) => DetectionMain(id: familyId,));
+      case Routes.successScreen:
+        return MaterialPageRoute(builder: (_) => const SuccessScreen());
+      case Routes.allDetectionTasks:
+        return MaterialPageRoute(builder: (_) => const AllDetectionTasks());
+      case Routes.detectionTaskDetails:
+        return MaterialPageRoute(builder: (_) => const DetectionTaskDetails());
       //................Library................................
       case Routes.libSections:
         return MaterialPageRoute(builder: (_) => const LibSections());

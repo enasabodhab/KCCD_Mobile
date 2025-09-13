@@ -21,6 +21,14 @@ class VolunteerHome extends StatelessWidget {
         BlocProvider(create: (context) => sl<TaskCubit>()..loadTasks()),
       ],
       child: Scaffold(
+        bottomNavigationBar: BottomNavigationBar(items:[
+          BottomNavigationBarItem(icon: Icon(Icons.task),label: "المهام"),
+          BottomNavigationBarItem(icon: Icon(Icons.home),label: "الرئيسية"),
+          BottomNavigationBarItem(icon: Icon(Icons.assignment),label: "الكشف"),
+          BottomNavigationBarItem(icon: Icon(Icons.person),label: "الملف الشخصي"),
+
+
+        ]),
         appBar: AppBar(title: Text(VolunteerDrawerStrings.tasks)),
         drawer: const VolunteerDrawer(),
         body: const TaskListScreen(),
@@ -37,6 +45,7 @@ class TaskListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TaskCubit, TaskState>(
       builder: (context, state) {
+
         if (state is TaskLoading) {
           return const Center(child: CircularProgressIndicator());
         }

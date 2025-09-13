@@ -54,7 +54,7 @@ class VolunteerDrawer extends StatelessWidget {
               icon: Icons.account_box_rounded,
               title: VolunteerDrawerStrings.myTasks,
               onTap: () {
-                 Navigator.pushNamed(context, Routes.detection);
+                 Navigator.pushNamed(context, Routes.allDetectionTasks);
               },
             ),
             customDivider(),
@@ -84,7 +84,7 @@ class VolunteerDrawer extends StatelessWidget {
                 }
               },
               builder: (context, state) {
-                return LogoutWidget(context:context, state:state);
+                return LogoutWidget( state:state);
               },
             ),
           ],

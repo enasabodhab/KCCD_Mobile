@@ -13,7 +13,8 @@ import 'package:kccd_user/domain/usecases/library/subscrible_library_use_case.da
 import 'package:kccd_user/presentation/bloc/library/book_details/cubit.dart';
 import 'package:kccd_user/presentation/bloc/library/my_subscription/cubit.dart';
 import 'package:kccd_user/presentation/bloc/library/section_books/cubit.dart';
-import 'package:kccd_user/presentation/bloc/volunteer/detection/cubit.dart';
+import 'package:kccd_user/presentation/bloc/volunteer/all_detection_tasks/cubit.dart';
+//import 'package:kccd_user/presentation/bloc/volunteer/detection/cubit.dart';
 import 'package:kccd_user/presentation/pages/library/section_books.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_links.dart';
@@ -115,9 +116,8 @@ Future<void> init() async {
   sl.registerFactory(
     () => SectionBooksCubit(getBooksUseCase: sl(), searchBooksUseCase: sl()),
   );
-  sl.registerFactory(
-    () => DetectionCubit(),
-  );
+ // sl.registerFactory(() => DetectionCubit(sl()));
+  sl.registerFactory(() => AllDetectionTasksCubit(sl()));
   sl.registerFactory(() => BookDetailsCubit(getBooksDetailsUseCase: sl()));
   sl.registerFactory(
     () => MySubscriptionCubit(

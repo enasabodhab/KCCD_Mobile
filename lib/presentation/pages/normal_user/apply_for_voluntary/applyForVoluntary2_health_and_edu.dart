@@ -23,14 +23,14 @@ class ApplyForVoluntary2 extends StatelessWidget {
 class _BuildVolunt2 extends StatelessWidget {
   _BuildVolunt2({super.key});
 
-  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ApplyForVoluntaryCubit>();
-
+    final sectorFieldKey = GlobalKey<FormFieldState<int>>();
     return Form(
       key: cubit.formKey2,
+      //autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: BlocBuilder<ApplyForVoluntaryCubit, ApplyForVoluntaryState>(
@@ -49,7 +49,7 @@ class _BuildVolunt2 extends StatelessWidget {
                       children: [
                         customDropDownField(
                           hint: ApplyForVoluntaryStrings.healthStatus,
-                          items: healthStatus!,
+                          items: healthStatusItems,
                           value: cubit.healthStatusController,
                           onChanged: (newValue) {
                             cubit.healthStatusController = newValue.toString();
@@ -61,6 +61,9 @@ class _BuildVolunt2 extends StatelessWidget {
                         // يظهر حقل المرض فقط إذا كانت الحالة تتطلب ذلك
                         if (formState.showHealthField)
                           CustomTextField(
+                            onChanged: (value){
+                              sectorFieldKey.currentState?.validate(); //
+                            },
                             label: ApplyForVoluntaryStrings.diseaseName,
                             controller: cubit.diseaseNameController,
                             validator: (value) => Validators.notEmpty(value),
@@ -68,7 +71,7 @@ class _BuildVolunt2 extends StatelessWidget {
 
                         customDropDownField(
                           hint: ApplyForVoluntaryStrings.educationLevel,
-                          items: eduLevel!,
+                          items: eduLevelItems!,
                           value: cubit.educationLevelController,
                           onChanged: (newValue) {
                             cubit.educationLevelController = newValue
@@ -87,7 +90,8 @@ class _BuildVolunt2 extends StatelessWidget {
                         if (formState.showEduFields) ...[
                           customDropDownField(
                             hint: ApplyForVoluntaryStrings.studyYear,
-                            items: studyYear!,
+
+                            items: studyYearItems!,
                             value: cubit.studyYearController,
                             onChanged: (value) {
                               cubit.studyYearController = value.toString();
@@ -110,27 +114,6 @@ class _BuildVolunt2 extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Row(
-                //
-                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //
-                //   children: [
-                //     AuthButton(
-                //       buttonTitle: ApplyForVoluntaryStrings.previous,
-                //       color: Colors.white,
-                //       textColor: AppColors.grey1,
-                //
-                //       onPressed: () {
-                //
-                //       },
-                //     ),AuthButton(
-                //       buttonTitle: ApplyForVoluntaryStrings.next,
-                //       onPressed: () {
-                //         Navigator.pushNamed(context, Routes.applyForVoluntary2);
-                //       },
-                //     ),
-                //   ],
-                // ),
               ],
             );
           },

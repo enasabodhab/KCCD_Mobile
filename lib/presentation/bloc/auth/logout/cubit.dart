@@ -15,6 +15,9 @@ class LogoutCubit extends Cubit<LogoutState> {
     emit(const LogoutLoading());
     try {
       final token = preferencesService.token;
+      print("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+      print(token);
+      print("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
       if (token == null || token.isEmpty) {
         throw Exception('No token found');
       }
